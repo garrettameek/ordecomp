@@ -1,0 +1,247 @@
+{
+  "name": "crop_yield",
+  "n_samples": 600,
+  "n_features": 5,
+  "R2_full": 0.8289,
+  "R2_full_sd": 0.0253,
+  "resolved": true,
+  "N_1_pct": 20.94,
+  "bracket": {
+    "N_lo_pct": 9.89,
+    "N_lo_mean_pct": 13.01,
+    "N_up_pct": 33.59,
+    "N_up_mean_pct": 30.17,
+    "significant": true,
+    "A_lo": 0.6641,
+    "noise_ceiling": 1.0,
+    "confidence_level": 0.95,
+    "projection_leak": 0.0002
+  },
+  "D": {
+    "D1": 0.6553,
+    "D_higher": 0.1736
+  },
+  "D_share_of_explained": {
+    "D1": 0.7906,
+    "D_higher": 0.2094
+  },
+  "D_std": {
+    "D1": 0.0346,
+    "D_higher": 0.0358
+  },
+  "collinearity": {
+    "n_clusters": 5,
+    "n_features": 5,
+    "condition_number": 1.1,
+    "max_offdiag_abs_corr": 0.074,
+    "max_VIF": 1.0
+  },
+  "top_pairwise_Hstat": [
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "fertilizer_kg_ha",
+      "H2": 0.23383750342185783,
+      "V": 0.2506940846005402,
+      "Omega": 0.13006111666552003,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 1.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "avg_temp_c",
+      "feature_j": "soil_quality",
+      "H2": 0.012059088775050845,
+      "V": 0.005482241623171546,
+      "Omega": 0.002844209381629533,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 2.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "avg_temp_c",
+      "feature_j": "sunlight_hrs",
+      "H2": 0.011771279423906739,
+      "V": 0.003094381281853709,
+      "Omega": 0.0016053776679575845,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 3.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "fertilizer_kg_ha",
+      "feature_j": "sunlight_hrs",
+      "H2": 0.006831180376035133,
+      "V": 0.0007023163286050471,
+      "Omega": 0.00036436458441510387,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 4.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "soil_quality",
+      "H2": 0.006518098337671531,
+      "V": 0.006928335488121191,
+      "Omega": 0.003594448794650383,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 5.0,
+      "H2_rank_sd": null
+    }
+  ],
+  "top_threeway_Hstat": [
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "avg_temp_c",
+      "feature_k": "soil_quality",
+      "H2": 0.0019825342789931933,
+      "V": 0.002456122518373424,
+      "Omega": 0.0012742464103849395,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "fertilizer_kg_ha",
+      "feature_k": "soil_quality",
+      "H2": 0.0018343837003419786,
+      "V": 0.002632863232988356,
+      "Omega": 0.001365940216163038,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "fertilizer_kg_ha",
+      "feature_k": "sunlight_hrs",
+      "H2": 0.0015701849815760497,
+      "V": 0.001952293270203219,
+      "Omega": 0.0010128577352984073,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "fertilizer_kg_ha",
+      "feature_k": "avg_temp_c",
+      "H2": 0.0014753086419719127,
+      "V": 0.0018864400097300818,
+      "Omega": 0.0009786927943631271,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "sunlight_hrs",
+      "feature_k": "soil_quality",
+      "H2": 0.0010543867725346602,
+      "V": 0.0012715200856902099,
+      "Omega": 0.0006596698221699884,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    }
+  ],
+  "top_pairwise_FAST": [
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "fertilizer_kg_ha",
+      "rss_reduction": 129.273662,
+      "rss_reduction_frac": 0.433068,
+      "cut_i": 761.121875,
+      "cut_j": 129.6625
+    },
+    {
+      "feature_i": "avg_temp_c",
+      "feature_j": "soil_quality",
+      "rss_reduction": 9.08751,
+      "rss_reduction_frac": 0.030443,
+      "cut_i": 12.015,
+      "cut_j": 65.459375
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "sunlight_hrs",
+      "rss_reduction": 8.975014,
+      "rss_reduction_frac": 0.030066,
+      "cut_i": 1138.3375,
+      "cut_j": 7.83
+    },
+    {
+      "feature_i": "avg_temp_c",
+      "feature_j": "fertilizer_kg_ha",
+      "rss_reduction": 8.368997,
+      "rss_reduction_frac": 0.028036,
+      "cut_i": 8.52875,
+      "cut_j": 32.0625
+    },
+    {
+      "feature_i": "rainfall_mm",
+      "feature_j": "avg_temp_c",
+      "rss_reduction": 7.705937,
+      "rss_reduction_frac": 0.025815,
+      "cut_i": 429.559375,
+      "cut_j": 8.52875
+    }
+  ],
+  "timing": {
+    "steps": {
+      "ladder": {
+        "seconds": 21.29,
+        "estimate_seconds": 23.37,
+        "detail": "10 folds (5 folds \u00d72 repeats), 2.3 s per fold here"
+      },
+      "interactions": {
+        "seconds": 5.9,
+        "trees_kept": 341,
+        "fast_seconds": 0.35,
+        "estimate_seconds": 5.98,
+        "detail": "1 full-depth fit (1.5 s here) + 25 partial-dependence evaluations, 0.18 s each here"
+      }
+    },
+    "total_seconds": 34.23,
+    "estimate_overhead_seconds": 6.5,
+    "n_jobs": 1,
+    "workers": 1,
+    "cpus_available": 2,
+    "schedule": {
+      "learning_rate": 0.02,
+      "max_iter": 1000000,
+      "n_iter_no_change": 2000,
+      "l2_regularization": 1.0,
+      "validation_fraction": 0.15,
+      "rollback": true,
+      "learning_rate_by_depth": {
+        "1": 0.1
+      },
+      "standardize_y": true,
+      "residual_floor": 0.001
+    },
+    "perf_schedule": {
+      "learning_rate": 0.02,
+      "max_iter": 1000000,
+      "n_iter_no_change": 2000,
+      "l2_regularization": 1.0,
+      "validation_fraction": 0.15,
+      "rollback": true
+    },
+    "machine": "x86_64",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "sklearn": "1.9.0",
+    "ordecomp": "0.16.0"
+  }
+}

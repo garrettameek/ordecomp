@@ -1,0 +1,28 @@
+# Conda environment for ordecomp. RDKit installs cleanly from conda-forge, which
+# is the most reliable way to get it across platforms.
+#
+#   conda env create -f environment.yml
+#   conda activate ordecomp
+#
+# This is a working environment for using the package, so it gives ranges, not pins.
+# The environment behind a paper's numbers is recorded in that paper's repository;
+# reproduce a paper from its own record, not from this file.
+#
+name: ordecomp
+channels:
+  - conda-forge
+dependencies:
+  - python >=3.10,<3.14
+  - numpy >=1.21
+  - pandas >=1.3
+  - scipy >=1.7
+  - scikit-learn >=1.3
+  - rdkit >=2025.09
+  - matplotlib-base >=3.5
+  - pytest >=7.0
+  - pytest-xdist >=3.5
+  - pytest-randomly >=3.16
+  - pip
+  - pip:
+      - interpret-core>=0.4    # EBM / GA2M cross-check
+      - -e .                   # install ordecomp itself (editable)

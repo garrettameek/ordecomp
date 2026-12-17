@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use ordecomp in your research, please cite it as below."
+title: "ordecomp: held-out bounds on nonadditivity in tabular regression"
+abstract: >-
+  ordecomp bounds the share of the predictable signal in a regression dataset that
+  no additive model can represent. From cross-validated fits of an additive
+  gradient-boosted ensemble, an unrestricted one, and the unrestricted model's
+  additive projection, it reports a held-out bracket on the nonadditive fraction
+  that holds at any level of training. It runs on any tabular dataset and on
+  SMILES with an activity value.
+type: software
+authors:
+  - family-names: Meek
+    given-names: Garrett
+repository-code: "https://github.com/garrettameek/ordecomp"
+license: MIT
+version: 0.16.0
+keywords:
+  - nonadditivity
+  - feature interactions
+  - functional ANOVA
+  - tabular data
+  - interpretability
+  - QSAR
+  - cheminformatics

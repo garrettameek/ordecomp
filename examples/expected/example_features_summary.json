@@ -1,0 +1,293 @@
+{
+  "name": "example_features",
+  "n_samples": 600,
+  "n_features": 14,
+  "R2_full": 0.7938,
+  "R2_full_sd": 0.0318,
+  "resolved": true,
+  "N_1_pct": 17.5,
+  "bracket": {
+    "N_lo_pct": 1.23,
+    "N_lo_mean_pct": 3.68,
+    "N_up_pct": 28.77,
+    "N_up_mean_pct": 24.45,
+    "significant": true,
+    "A_lo": 0.7123,
+    "noise_ceiling": 1.0,
+    "confidence_level": 0.95,
+    "projection_leak": 0.0037
+  },
+  "D": {
+    "D1": 0.6549,
+    "D_higher": 0.1389
+  },
+  "D_share_of_explained": {
+    "D1": 0.825,
+    "D_higher": 0.175
+  },
+  "D_std": {
+    "D1": 0.0586,
+    "D_higher": 0.0361
+  },
+  "collinearity": {
+    "n_clusters": 12,
+    "n_features": 14,
+    "condition_number": 190.8,
+    "max_offdiag_abs_corr": 0.96,
+    "max_VIF": 2540.0
+  },
+  "D_declustered": {
+    "D1": 0.659,
+    "D_higher": 0.1351
+  },
+  "R2_full_declustered": 0.7941,
+  "N_1_pct_declustered": 17.01,
+  "bracket_declustered": {
+    "N_lo_pct": 1.03,
+    "N_lo_mean_pct": 3.2,
+    "N_up_pct": 28.3,
+    "N_up_mean_pct": 23.94,
+    "significant": true,
+    "A_lo": 0.717,
+    "noise_ceiling": 1.0,
+    "confidence_level": 0.95,
+    "projection_leak": 0.0027
+  },
+  "top_pairwise_Hstat": [
+    {
+      "feature_i": "MolLogP",
+      "feature_j": "MolMR",
+      "H2": 0.7456827451535329,
+      "V": 0.17183003580218878,
+      "Omega": 0.15218309392029408,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 1.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "TPSA",
+      "H2": 0.451981909592002,
+      "V": 0.023860903864963666,
+      "Omega": 0.021132662616011738,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 2.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "NumHAcceptors",
+      "H2": 0.24162957873844704,
+      "V": 0.0011560332801017201,
+      "Omega": 0.0010238531373131723,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 3.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "LabuteASA",
+      "feature_j": "NumHeteroatoms",
+      "H2": 0.233357442817654,
+      "V": 0.0011136687797829166,
+      "Omega": 0.0009863325682182278,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 4.0,
+      "H2_rank_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "NumHeteroatoms",
+      "H2": 0.18500928292664456,
+      "V": 0.0011521303924795282,
+      "Omega": 0.0010203965034901303,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null,
+      "H2_rank_mean": 5.0,
+      "H2_rank_sd": null
+    }
+  ],
+  "top_threeway_Hstat": [
+    {
+      "feature_i": "MolMR",
+      "feature_j": "NumHeteroatoms",
+      "feature_k": "LabuteASA",
+      "H2": 0.04423695962711445,
+      "V": 0.000636963064033234,
+      "Omega": 0.0005641330943393376,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "TPSA",
+      "feature_j": "NumHeteroatoms",
+      "feature_k": "LabuteASA",
+      "H2": 0.029551438361902042,
+      "V": 0.0005970438193992167,
+      "Omega": 0.0005287781918800294,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "MolLogP",
+      "feature_k": "TPSA",
+      "H2": 0.013722585517987228,
+      "V": 0.006070300580064952,
+      "Omega": 0.005376226100330434,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "TPSA",
+      "feature_k": "NumHeteroatoms",
+      "H2": 0.007984733208495154,
+      "V": 0.00046273673399348773,
+      "Omega": 0.0004098276970085114,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "NumHAcceptors",
+      "feature_k": "MolWt",
+      "H2": 0.007296201089658139,
+      "V": 3.365692576049807e-05,
+      "Omega": 2.9808613320518196e-05,
+      "H2_sd": null,
+      "V_sd": null,
+      "Omega_sd": null
+    }
+  ],
+  "top_pairwise_FAST": [
+    {
+      "feature_i": "MolLogP",
+      "feature_j": "MolMR",
+      "rss_reduction": 20.313714,
+      "rss_reduction_frac": 0.140952,
+      "cut_i": 3.256397,
+      "cut_j": 75.902791
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "TPSA",
+      "rss_reduction": 10.95326,
+      "rss_reduction_frac": 0.076002,
+      "cut_i": 76.5386,
+      "cut_j": 81.14
+    },
+    {
+      "feature_i": "MolMR",
+      "feature_j": "NumHDonors",
+      "rss_reduction": 9.307044,
+      "rss_reduction_frac": 0.06458,
+      "cut_i": 77.4087,
+      "cut_j": 1.0
+    },
+    {
+      "feature_i": "MolLogP",
+      "feature_j": "FractionCSP3",
+      "rss_reduction": 8.824808,
+      "rss_reduction_frac": 0.061233,
+      "cut_i": 3.32168,
+      "cut_j": 0.125
+    },
+    {
+      "feature_i": "MolLogP",
+      "feature_j": "LabuteASA",
+      "rss_reduction": 8.665611,
+      "rss_reduction_frac": 0.060129,
+      "cut_i": 3.256397,
+      "cut_j": 116.406308
+    }
+  ],
+  "timing": {
+    "steps": {
+      "ladder": {
+        "seconds": 27.36,
+        "estimate_seconds": 34.83,
+        "detail": "10 folds (5 folds \u00d72 repeats), 3.5 s per fold here"
+      },
+      "ladder_declustered": {
+        "seconds": 26.81,
+        "estimate_seconds": 34.83,
+        "detail": "10 folds (5 folds \u00d72 repeats), 3.5 s per fold here"
+      },
+      "interactions": {
+        "seconds": 15.46,
+        "trees_kept": 185,
+        "fast_seconds": 0.61,
+        "estimate_seconds": 14.92,
+        "detail": "1 full-depth fit (1.4 s here) + 161 partial-dependence evaluations, 0.08 s each here"
+      }
+    },
+    "total_seconds": 78.76,
+    "estimate_overhead_seconds": 8.52,
+    "n_jobs": 1,
+    "workers": 1,
+    "cpus_available": 2,
+    "schedule": {
+      "learning_rate": 0.02,
+      "max_iter": 1000000,
+      "n_iter_no_change": 2000,
+      "l2_regularization": 1.0,
+      "validation_fraction": 0.15,
+      "rollback": true,
+      "learning_rate_by_depth": {
+        "1": 0.1
+      },
+      "standardize_y": true,
+      "residual_floor": 0.001
+    },
+    "perf_schedule": {
+      "learning_rate": 0.02,
+      "max_iter": 1000000,
+      "n_iter_no_change": 2000,
+      "l2_regularization": 1.0,
+      "validation_fraction": 0.15,
+      "rollback": true
+    },
+    "machine": "x86_64",
+    "platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "sklearn": "1.9.0",
+    "ordecomp": "0.16.0"
+  },
+  "noise_ceiling": {
+    "n_compounds": 600,
+    "n_measurements": 600,
+    "n_replicated": 0,
+    "sigma": 0.68,
+    "sigma_source": "literature:pIC50",
+    "var_y": 1.131,
+    "signal_var": 0.6686,
+    "r2_ceiling": 0.5912,
+    "snr": 1.4459,
+    "sigma_compound": 0.68,
+    "n_replicates_effective": 1.0,
+    "r2_ceiling_compound": 0.5912,
+    "icc": null,
+    "f_stat": null,
+    "df_between": null,
+    "df_within": null,
+    "p_value": null,
+    "detectable": null,
+    "verdict": "workable: substantial learnable signal (ceiling R2 = 0.59) [no replicates: from assumed sigma, not a data-driven test]",
+    "applied_to_bracket": false,
+    "r2_full": 0.7938,
+    "fraction_of_ceiling": 1.3428
+  }
+}

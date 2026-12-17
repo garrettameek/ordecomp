@@ -1,0 +1,24 @@
+{
+ "ordecomp": "0.13.0",
+ "sklearn": "1.9.0",
+ "numpy": "2.4.4",
+ "pandas": "3.0.3",
+ "python": "3.13.16",
+ "machine": "x86_64",
+ "platform": "Linux-6.18.44-fc-v80-x86_64-with-glibc2.39",
+ "cpus": 2,
+ "schedule": {
+  "learning_rate": 0.02,
+  "max_iter": 1000000,
+  "n_iter_no_change": 2000,
+  "l2_regularization": 1.0,
+  "validation_fraction": 0.15,
+  "rollback": true,
+  "learning_rate_by_depth": {
+   "1": 0.1
+  },
+  "standardize_y": true,
+  "residual_floor": 0.001
+ },
+ "date": "2026-10-09"
+}

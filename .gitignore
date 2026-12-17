@@ -1,0 +1,45 @@
+# byte-compiled / caches
+__pycache__/
+*.py[cod]
+*.so
+
+# packaging / build artifacts
+*.egg
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# test / type / lint caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# virtual environments
+.venv/
+venv/
+env/
+.env
+
+# editors / OS
+.idea/
+.vscode/
+.ipynb_checkpoints/
+.DS_Store
+
+# large / generated data and outputs
+Claude outputs/
+data/*.csv
+results/
+
+# scratch holding pen for files awaiting manual deletion
+_to_delete/
+
+# Sphinx build output
+docs/_build/
+
+# which directory each label of docs/record/MANIFEST.tsv is on this machine
+docs/record/roots.local.tsv

@@ -1,0 +1,9 @@
+name	path	sha256	source_commit	ordecomp_version	note
+# The run of record behind the numbers the docs quote. A path is <label>/<path inside that directory>. The
+# labels (record_1, record_2) stand for the repositories where the files live. The files are not
+# copied here. Which directory each label is on a given machine is set in roots.local.tsv, which is not
+# committed (check_numbers.py describes its format). check_numbers.py verifies the hash, so a changed file
+# is a new run of record, not a silent drift.
+# A rerun that is adopted as the record: replace the hash and commit here, run the gate, retype what fails.
+survey_planted_013_n3000	record_1/benchmark/characterization_v2_rows_ladder_013b_n3000.csv	c72cb656a4b1f764	8267acf	0.13.0	survey planted benchmark, 120 draws at n = 3000 with smooth main effects, at the exact ceiling; the harness keeps its own column names: N_up is the fold-mean bound (the package's N_up_mean), N_up_conf the bound with the margin
+k2_completeness_010	record_2/benchmark/k2_completeness_rows.csv	e612e44addaa5640	70c115b	0.10.0 plus the order-k projection block (ladder repo v0.2.1)	first k = 2 completeness check, 2026-09-25, Mac: 20 reps per cell at n = 3000, additive / order2 / order3 planted cells; the docs quote N_lo(2) on order3 against the beyond-pairwise truth and the in-sample leak_2 floor

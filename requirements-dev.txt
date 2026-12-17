@@ -1,0 +1,9 @@
+# Development, testing, and optional-analysis dependencies.
+-r requirements.txt
+
+# testing
+pytest>=7.0
+pytest-randomly>=3.16    # runs the tests in a random order
+
+# optional cross-check
+interpret-core>=0.4      # EBM / GA2M cross-check              (ordecomp[ebm])

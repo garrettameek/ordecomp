@@ -1,0 +1,151 @@
+label	file	snippet	which	tol	scale
+# One row per place a document prints a checked number. ``snippet`` is the sentence with every number
+# written as @@; ``which`` is the @@ the check reads (1-based, default 1); ``tol`` overrides the default
+# half unit in the number's last decimal; ``scale`` multiplies the derived value before comparison.
+# The labels are the add() labels in check_numbers.py. 2026-10-04; rows for the timing, ladder and
+# example pages added 2026-10-09.
+bracket confidence level (percent)	docs/index.md	carries a nominal one-sided @@% confidence margin per dataset			
+bracket confidence level (percent)	README.md	carries a nominal one-sided @@% confidence margin per dataset			
+bracket confidence level (percent)	README.md	Each end carries a nominal one-sided @@% margin per dataset			
+bracket confidence level	docs/method.md	holds for each dataset at that nominal level (`BRACKET_CONFIDENCE`, @@)			
+bracket confidence level	docs/stability.md	The one-sided level (@@) and the helper behind			
+nominal level of N_up by the union bound (percent)	docs/method.md	the nominal level of $N_{\text{up}}$ is at least @@%, and that of the two ends together at least @@%	1		
+nominal level of the two ends together by the union bound (percent)	docs/method.md	the nominal level of $N_{\text{up}}$ is at least @@%, and that of the two ends together at least @@%	2		
+leak limit	docs/method.md	a fold whose leak exceeds `LEAK_WARNING_THRESHOLD` (@@) raises a warning			
+leak limit	docs/stability.md	The documented completeness threshold, @@.			
+leak target exponent	docs/method.md	further spline passes into itself while the leak exceeds $10^{-@@}$			
+CV folds (n_splits default)	docs/method.md	cross-validation (@@ folds, repeated @@ times, by default)	1		
+CV repeats (n_repeats default)	docs/method.md	cross-validation (@@ folds, repeated @@ times, by default)	2		
+CV folds (n_splits default)	README.md	model's additive projection (@@ folds × @@ repeats)	1		
+CV repeats (n_repeats default)	README.md	model's additive projection (@@ folds × @@ repeats)	2		
+CV folds (n_splits default)	docs/usage.md	The default run fits, under @@-fold cross-validation repeated twice			
+full model depth	docs/method.md	uses trees of depth @@ (`full_depth=@@`)	1		
+full model depth	docs/method.md	held-out $R^2$ of the full model (depth @@)			
+learning rate, depth-1 arm	docs/method.md	The one per-arm setting is the learning rate: @@ for the depth-1 arm and @@ for the full model	1		
+learning rate, deeper rungs	docs/method.md	The one per-arm setting is the learning rate: @@ for the depth-1 arm and @@ for the full model	2		
+learning rate, deeper rungs	docs/method.md	shared schedule is learning rate @@ (@@ for the depth-1 arm), early stopping with patience @@ on a @@% validation split	1		
+learning rate, depth-1 arm	docs/method.md	shared schedule is learning rate @@ (@@ for the depth-1 arm), early stopping with patience @@ on a @@% validation split	2		
+early-stopping patience	docs/method.md	shared schedule is learning rate @@ (@@ for the depth-1 arm), early stopping with patience @@ on a @@% validation split	3		
+validation split (percent)	docs/method.md	shared schedule is learning rate @@ (@@ for the depth-1 arm), early stopping with patience @@ on a @@% validation split	4		
+early-stopping patience	docs/timing.md	Early stopping waits @@ iterations after the best one			
+L2 regularization	docs/method.md	and L2 regularization @@. The iteration cap (@@)	1		
+iteration cap	docs/method.md	and L2 regularization @@. The iteration cap (@@)	2		
+residual floor default	docs/method.md	on by default at @@; needs			
+collinearity threshold	docs/method.md	clustering of redundant features (absolute pairwise correlation $|\rho| \ge @@$ by default)			
+collinearity threshold	README.md	redundancy clustering (\|ρ\| ≥ @@)			
+null replicates default	docs/ladder.md	sets the number of replicates (default @@; the			
+null replicates default	docs/ladder.md	At the default of @@ replicates the null			
+null replicates default	src/ordecomp/cli.py	additive-null permutation replicates (default @@; the			
+matched-pair z	docs/nonadditivity.md	($z = @@$, about @@%)	1		
+advice threshold (minutes)	docs/timing.md	prints a note at the start when it projects itself past @@ minutes			
+advice threshold (minutes)	src/ordecomp/cli.py	itself past @@ minutes			
+advice: rows above which a default one-worker run gets the note	docs/timing.md	worker it appears above about @@ rows			
+longest fit in fold times	docs/timing.md	`max(work / workers, @@ fold times)`			
+curated descriptor count	docs/usage.md	curated ~@@ descriptors (default) or all RDKit 2D descriptors			
+curated descriptor count	docs/usage.md	~@@ interpretable 2D descriptors (default; used for naming interactions)			
+ladder-depth default (CLI)	docs/stability.md	(`--ladder-depth` defaults to @@, `--null` turns the null on			
+ladder-depth default (CLI)	docs/ladder.md	adds the rungs up to depth `K` (default @@: no ladder)			
+default run: folds	docs/timing.md	@@ folds, @@ boosting fits and @@ projections	1		
+default run: boosting fits	docs/timing.md	@@ folds, @@ boosting fits and @@ projections	2		
+default run: folds	docs/timing.md	@@ folds, @@ boosting fits and @@ projections	3		
+default run: boosting fits	docs/timing.md	The default run is @@ tasks, one per fold and arm			
+detection floor: runs	docs/timing.md	@@ runs, @@ boosting fits	1		
+detection floor: boosting fits	docs/timing.md	@@ runs, @@ boosting fits	2		
+detection floor: runs	docs/usage.md	About @@ extra runs of the two arms, on synthetic data		2	
+detection floor: runs	README.md	(about @@ extra runs of the two arms, on synthetic data)		2	
+detection floor: runs	src/ordecomp/cli.py	Costs about @@ "		2	
+H-statistic: triples scanned at most	docs/timing.md	`p + C(p, 2) +` up to @@			
+perf: pair shortlist	docs/timing.md	every pair (or a shortlist of @@ above @@ pairs) and up to @@	1		
+perf: pairs scanned exhaustively up to	docs/timing.md	every pair (or a shortlist of @@ above @@ pairs) and up to @@	2		
+perf: triples scanned at most	docs/timing.md	every pair (or a shortlist of @@ above @@ pairs) and up to @@	3		
+learning rate, deeper rungs	docs/method.md	the depth-1 arm learns at rate @@ and every other fit at @@	2		
+learning rate, depth-1 arm	docs/method.md	the depth-1 arm learns at rate @@ and every other fit at @@	1		
+coverage: draws where the fold-mean N_up fell below truth	src/ordecomp/projection.py	at the exact ceiling, @@ of @@ draws at n = @@)	1		
+coverage: draws	src/ordecomp/projection.py	at the exact ceiling, @@ of @@ draws at n = @@)	2		
+coverage: n	src/ordecomp/projection.py	at the exact ceiling, @@ of @@ draws at n = @@)	3		
+examples: molecules in example_features.csv	README.md	The second and third are the same @@ molecules			
+examples: molecules in example_features.csv	docs/timing.md	That is the shipped @@-molecule example			
+examples: feature columns in crop_yield.csv	examples/data/README.md	generic tabular (no chemistry) | @@ agronomic features			
+examples: descriptor columns in example_features.csv	examples/data/README.md	`smiles`, @@ RDKit descriptors, `pIC50`			
+examples: planted product's share of the signal variance, crop_yield.csv (percent)	examples/data/README.md	It is @@% of the signal's variance, and the bracket covers it			
+examples: planted product's share of the signal variance, example_features.csv (percent)	examples/data/README.md	the product is about @@% of			
+supported Python floor	docs/install.md	Supported Python: @@+ (CI covers @@, @@, @@, @@)	1		
+CI Python versions: lowest	docs/install.md	Supported Python: @@+ (CI covers @@, @@, @@, @@)	2		
+CI Python versions: second	docs/install.md	Supported Python: @@+ (CI covers @@, @@, @@, @@)	3		
+CI Python versions: third	docs/install.md	Supported Python: @@+ (CI covers @@, @@, @@, @@)	4		
+CI Python versions: highest	docs/install.md	Supported Python: @@+ (CI covers @@, @@, @@, @@)	5		
+CI Python versions: lowest	CONTRIBUTING.md	runs the test suite and the docs number gate on Python @@, @@, @@ and @@, and once more	1		
+CI Python versions: second	CONTRIBUTING.md	runs the test suite and the docs number gate on Python @@, @@, @@ and @@, and once more	2		
+CI Python versions: third	CONTRIBUTING.md	runs the test suite and the docs number gate on Python @@, @@, @@ and @@, and once more	3		
+CI Python versions: highest	CONTRIBUTING.md	runs the test suite and the docs number gate on Python @@, @@, @@ and @@, and once more	4		
+fold times: datasets	docs/timing.md	on @@ datasets of @@ to @@ rows with @@ features each	1		
+fold times: fewest rows	docs/timing.md	on @@ datasets of @@ to @@ rows with @@ features each	2		
+fold times: most rows	docs/timing.md	on @@ datasets of @@ to @@ rows with @@ features each	3		
+fold times: features	docs/timing.md	on @@ datasets of @@ to @@ rows with @@ features each	4		
+fold times: depth-1 share of a fold, smallest under 1,000 rows (percent)	docs/timing.md	The depth-1 arm was @@% to @@% of a fold on the three datasets under @@ rows and @@% to @@% on the five above	1		
+fold times: depth-1 share of a fold, largest under 1,000 rows (percent)	docs/timing.md	The depth-1 arm was @@% to @@% of a fold on the three datasets under @@ rows and @@% to @@% on the five above	2		
+fold times: depth-1 share of a fold, smallest from 1,000 rows (percent)	docs/timing.md	The depth-1 arm was @@% to @@% of a fold on the three datasets under @@ rows and @@% to @@% on the five above	4		
+fold times: depth-1 share of a fold, largest from 1,000 rows (percent)	docs/timing.md	The depth-1 arm was @@% to @@% of a fold on the three datasets under @@ rows and @@% to @@% on the five above	5		
+fold times: most rows	docs/timing.md	the @@-row dataset's fold (@@ s) was shorter than the @@-row one's (@@ s)	1		
+fold times: fold of the dataset with the most rows (s)	docs/timing.md	the @@-row dataset's fold (@@ s) was shorter than the @@-row one's (@@ s)	2		
+fold times: rows of the dataset with the longest fold	docs/timing.md	the @@-row dataset's fold (@@ s) was shorter than the @@-row one's (@@ s)	3		
+fold times: longest fold (s)	docs/timing.md	the @@-row dataset's fold (@@ s) was shorter than the @@-row one's (@@ s)	4		
+fold times: largest ratio between a dataset's two timed folds	docs/timing.md	differed by up to a factor of @@			
+fold times: datasets	docs/timing.md	On the @@ datasets above a default fold took @@ to @@ of it	1		
+fold times: default fold over the stored law, smallest	docs/timing.md	On the @@ datasets above a default fold took @@ to @@ of it	2		
+fold times: default fold over the stored law, largest	docs/timing.md	On the @@ datasets above a default fold took @@ to @@ of it	3		
+fold times: exponent of a power law fitted to the default folds	docs/timing.md	has a lower exponent (@@)			
+fold times: features	benchmark/README.md	eight feature tables of @@ descriptors and @@ to @@ rows	1		
+fold times: fewest rows	benchmark/README.md	eight feature tables of @@ descriptors and @@ to @@ rows	2		
+fold times: most rows	benchmark/README.md	eight feature tables of @@ descriptors and @@ to @@ rows	3		
+fold times: features	benchmark/time_folds.py	eight feature tables of @@ descriptors and @@ to @@ rows	1		
+fold times: fewest rows	benchmark/time_folds.py	eight feature tables of @@ descriptors and @@ to @@ rows	2		
+fold times: most rows	benchmark/time_folds.py	eight feature tables of @@ descriptors and @@ to @@ rows	3		
+fold times: milliseconds per boosting iteration, depth-1 arm, smallest	docs/timing.md	a boosting iteration took @@ to @@ ms on the depth-1 arm and @@ to @@ ms on the full model	1	0.05	
+fold times: milliseconds per boosting iteration, depth-1 arm, largest	docs/timing.md	a boosting iteration took @@ to @@ ms on the depth-1 arm and @@ to @@ ms on the full model	2	0.05	
+fold times: milliseconds per boosting iteration, full model, smallest	docs/timing.md	a boosting iteration took @@ to @@ ms on the depth-1 arm and @@ to @@ ms on the full model	3	0.05	
+fold times: milliseconds per boosting iteration, full model, largest	docs/timing.md	a boosting iteration took @@ to @@ ms on the depth-1 arm and @@ to @@ ms on the full model	4	0.05	
+ladder: fold at max-order 3 over the default fold, smallest	docs/ladder.md	cost @@ to @@ times the default fold	1		
+ladder: fold at max-order 3 over the default fold, largest	docs/ladder.md	cost @@ to @@ times the default fold	2		
+ladder: null fold over observed fold of the same four rungs, smallest	docs/ladder.md	A null fold cost @@ to @@ of an observed fold of the same four rungs	1		
+ladder: null fold over observed fold of the same four rungs, largest	docs/ladder.md	A null fold cost @@ to @@ of an observed fold of the same four rungs	2		
+example crop_yield: R2_full	examples/data/README.md	(fertilizer only helps with enough water) | @@ | [@@%, @@%] | @@% | @@% |	1		
+example crop_yield: N_lo_conf (percent)	examples/data/README.md	(fertilizer only helps with enough water) | @@ | [@@%, @@%] | @@% | @@% |	2		
+example crop_yield: N_up (percent)	examples/data/README.md	(fertilizer only helps with enough water) | @@ | [@@%, @@%] | @@% | @@% |	3		
+example crop_yield: fold-mean N_lo (percent)	examples/data/README.md	(fertilizer only helps with enough water) | @@ | [@@%, @@%] | @@% | @@% |	4		
+example crop_yield: N_1 (percent)	examples/data/README.md	(fertilizer only helps with enough water) | @@ | [@@%, @@%] | @@% | @@% |	5		
+example example_features: R2_full	examples/data/README.md	| `example_features` | `MolLogP × MolMR` | @@ | [@@%, @@%] | @@% | @@% |	1		
+example example_features: N_lo_conf (percent)	examples/data/README.md	| `example_features` | `MolLogP × MolMR` | @@ | [@@%, @@%] | @@% | @@% |	2		
+example example_features: N_up (percent)	examples/data/README.md	| `example_features` | `MolLogP × MolMR` | @@ | [@@%, @@%] | @@% | @@% |	3		
+example example_features: fold-mean N_lo (percent)	examples/data/README.md	| `example_features` | `MolLogP × MolMR` | @@ | [@@%, @@%] | @@% | @@% |	4		
+example example_features: N_1 (percent)	examples/data/README.md	| `example_features` | `MolLogP × MolMR` | @@ | [@@%, @@%] | @@% | @@% |	5		
+example example_features: N_up (percent)	examples/data/README.md	puts the nonadditive share at no more than @@%			
+example example_features: largest variance-inflation factor	examples/data/README.md	collinearity block is @@)			
+example crop_yield: run time (seconds)	README.md	took @@ and @@ seconds on one worker of a two-core machine	1		
+example example_features: run time (seconds)	README.md	took @@ and @@ seconds on one worker of a two-core machine	2		
+example runs: smallest estimate over measured time	docs/timing.md	The ratios run from @@ to @@	1		
+example runs: largest estimate over measured time	docs/timing.md	The ratios run from @@ to @@	2		
+example example_features: run time (minutes)	docs/timing.md	The run it describes took @@ minutes, of which @@ seconds went on making	1		
+example example_features: seconds spent estimating before the run	docs/timing.md	The run it describes took @@ minutes, of which @@ seconds went on making	2		
+order-2 bracket check: N_lo(2) against planted truth at n = 3000	docs/ladder.md	(@@ against @@) at n = @@, the full model being the cause	1		
+order-2 bracket check: planted beyond-pairwise truth on the order3 cell	docs/ladder.md	(@@ against @@) at n = @@, the full model being the cause	2		
+order-2 bracket check: n	docs/ladder.md	(@@ against @@) at n = @@, the full model being the cause	3		
+order-2 projection: in-sample leak capacity floor on 3,000 rows	docs/ladder.md	carries a capacity floor of about @@ on @@ rows	1	0.001	
+order-2 projection: rows of the leak check	docs/ladder.md	carries a capacity floor of about @@ on @@ rows	2		
+# Reading a result (docs/usage.md) and the Background page, added 2026-12-13.
+example crop_yield: R2_full	docs/usage.md	The full model's held-out $R^2$ is @@ and the dataset is resolved			
+examples: planted product's share of the signal variance, crop_yield.csv (percent)	docs/usage.md	which is @@% of the signal's variance. That is the value			
+example crop_yield: N_lo_conf (percent)	docs/usage.md	The lower end of the example is @@%			
+example crop_yield: N_up (percent)	docs/usage.md	The upper end of the example     is @@%			
+example crop_yield: fold-mean N_lo (percent)	docs/usage.md	The fold-mean lower bound of the example is @@%			
+example crop_yield: N_1 (percent)	docs/usage.md	The depth-1 reading of the example is @@%			
+CV folds (n_splits default)	docs/background.md	The default run has @@ folds repeated @@ times	1		
+CV repeats (n_repeats default)	docs/background.md	The default run has @@ folds repeated @@ times	2		
+default run: folds	docs/background.md	That gives @@ fold scores			
+corrected margin: naive variance factor, 1/J	docs/background.md	so the factor grows from @@ to @@ and the standard error by a factor of @@	1		
+corrected margin: corrected variance factor	docs/background.md	so the factor grows from @@ to @@ and the standard error by a factor of @@	2		
+corrected margin: growth of the standard error	docs/background.md	so the factor grows from @@ to @@ and the standard error by a factor of @@	3		
+bracket confidence level	docs/background.md	quantile at the @@ level with			
+corrected margin: degrees of freedom	docs/background.md	@@ degrees of freedom, which is @@	1		
+corrected margin: Student t quantile	docs/background.md	@@ degrees of freedom, which is @@	2		
+examples: molecules per core in example_scaffolds.csv	examples/data/README.md	with @@ molecules on each			

@@ -1,0 +1,125 @@
+/* ============================================================================
+   ordecomp docs theme — matched to meek-science.org
+   Palette + fonts mirror the personal site's design tokens. All brand values
+   are collected under :root; change them here to restyle the whole site.
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+  /* meek-science.org palette */
+  --ms-bg:            #F7F4EE;   /* warm cream page background   */
+  --ms-surface:       #FFFFFF;
+  --ms-border:        #E2DDD5;
+  --ms-text:          #1C1A17;   /* near-black ink               */
+  --ms-muted:         #7A746A;
+  --ms-accent:        #2A7A4B;   /* forest-green accent (brand)  */
+  --ms-accent-light:  #E4F2EA;
+  --ms-accent-dark:   #1D5635;   /* deeper green for hover       */
+  --ms-accent-bright: #6EC99A;   /* light green (dark-mode brand)*/
+}
+
+/* ---- light / auto-light ---- */
+body {
+  --color-brand-primary:        var(--ms-accent);
+  --color-brand-content:        var(--ms-accent-dark);
+  --color-background-primary:   var(--ms-surface);
+  --color-background-secondary: var(--ms-bg);
+  --color-sidebar-background:   var(--ms-bg);
+  --color-background-hover:     var(--ms-accent-light);
+  --color-background-hover--transparent: var(--ms-accent-light);
+  --color-api-background:       var(--ms-bg);
+  --color-foreground-primary:   var(--ms-text);
+  --color-foreground-secondary: var(--ms-muted);
+  --color-foreground-muted:     var(--ms-muted);
+  --color-highlight-on-target:  var(--ms-accent-light);
+
+  --font-stack:              'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-stack--monospace:   'DM Mono', 'Courier New', monospace;
+}
+
+/* ---- sidebar (light): dark ink on cream; current page in deep green ---- */
+body {
+  --color-sidebar-caption-text:          #5E594F;   /* darker than --ms-muted for contrast */
+  --color-sidebar-link-text:             var(--ms-text);
+  --color-sidebar-link-text--top-level:  var(--ms-text);
+  --color-sidebar-brand-text:            var(--ms-accent-dark);
+  --color-sidebar-item-background--current: var(--ms-accent-light);
+}
+
+/* ---- dark / auto-dark: keep furo's dark backgrounds, lighten the brand ----
+   The light block above sets the sidebar, hover and API backgrounds explicitly,
+   and furo's dark theme does not redefine those, so they are re-pointed here.
+   Without this the sidebar stays cream while its text turns light. */
+body[data-theme="dark"] {
+  --color-brand-primary: var(--ms-accent-bright);
+  --color-brand-content: var(--ms-accent-bright);
+  --color-sidebar-background:            var(--color-background-secondary);
+  --color-background-hover:              #1F3A2A;
+  --color-background-hover--transparent: #1F3A2A00;
+  --color-api-background:                var(--color-background-secondary);
+  --color-highlight-on-target:           #1F3A2A;
+  --color-sidebar-caption-text:          #B4B8BE;
+  --color-sidebar-link-text:             #E6E8EB;
+  --color-sidebar-link-text--top-level:  #E6E8EB;
+  --color-sidebar-brand-text:            var(--ms-accent-bright);
+  --color-sidebar-item-background--current: #1F3A2A;
+}
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --color-brand-primary: var(--ms-accent-bright);
+    --color-brand-content: var(--ms-accent-bright);
+    --color-sidebar-background:            var(--color-background-secondary);
+    --color-background-hover:              #1F3A2A;
+    --color-background-hover--transparent: #1F3A2A00;
+    --color-api-background:                var(--color-background-secondary);
+    --color-highlight-on-target:           #1F3A2A;
+    --color-sidebar-caption-text:          #B4B8BE;
+    --color-sidebar-link-text:             #E6E8EB;
+    --color-sidebar-link-text--top-level:  #E6E8EB;
+    --color-sidebar-brand-text:            var(--ms-accent-bright);
+    --color-sidebar-item-background--current: #1F3A2A;
+  }
+}
+
+/* current page: bold, in the brand color for the active theme */
+.sidebar-tree .current-page > .reference {
+  font-weight: 600;
+  color: var(--color-brand-content);
+}
+
+/* headings use the site's display serif + green, like meek-science.org */
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--ms-accent);
+}
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4 { color: var(--ms-accent-bright); }
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) h1,
+  body:not([data-theme="light"]) h2,
+  body:not([data-theme="light"]) h3,
+  body:not([data-theme="light"]) h4 { color: var(--ms-accent-bright); }
+}
+
+.sidebar-brand-text {
+  font-family: 'DM Serif Display', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--color-sidebar-brand-text);
+}
+
+a:hover { color: var(--color-brand-content); }
+
+/* ---- code blocks, dark: no underlines ----
+   furo's dark code style (Pygments "native") underlines module names, class names and
+   subheadings. The color already sets them apart. */
+body[data-theme="dark"] .highlight .nn,
+body[data-theme="dark"] .highlight .nc,
+body[data-theme="dark"] .highlight .gu,
+body:not([data-theme="light"]) .highlight .nn,
+body:not([data-theme="light"]) .highlight .nc,
+body:not([data-theme="light"]) .highlight .gu {
+  text-decoration: none;
+}

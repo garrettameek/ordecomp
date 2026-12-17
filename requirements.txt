@@ -1,0 +1,11 @@
+# Core runtime dependencies for ordecomp.
+# The package is pip-installable (`pip install -e .` reads pyproject.toml); this
+# file mirrors the runtime dependencies for tools/CI that expect a requirements
+# file. Optional extras live in requirements-dev.txt and environment.yml.
+numpy>=1.21
+pandas>=1.3
+scipy>=1.7
+scikit-learn>=1.3
+# rdkit is an optional extra, not a core dependency:
+#   pip install "ordecomp[chem]"   (see pyproject.toml [project.optional-dependencies])
+matplotlib>=3.5

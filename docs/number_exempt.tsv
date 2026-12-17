@@ -1,0 +1,16 @@
+file	snippet	reason
+# Numbers in the docs' prose that no check reads, each with the reason it needs none. A snippet row
+# excuses one match; a ``section: <heading>`` row excuses everything under that Markdown heading.
+# ``--uncovered PAGE`` lists what is left. 2026-10-04; timing-page sections re-measured and un-exempted 2026-10-09.
+docs/method.md	after a @@° rotation a planted product is exactly additive	analytic (Givens identity)
+docs/method.md	level @@ it equals `N_up_mean`	definitional (the margin vanishes at level 0.5)
+docs/nonadditivity.md	($z = @@$, about @@%)	the 95% is the analytic two-sided normal level for z = 1.96
+docs/usage.md	full depth are @@-leaf step functions per feature	analytic (2^8 leaves at depth 8)
+docs/validation.md	At $\theta = @@°$ the planted pairwise interaction is exactly additive	analytic (Givens identity)
+docs/validation.md	section: Comparing descriptor bases fairly	illustrative feature counts only
+docs/usage.md	between a @@-descriptor run and a @@-descriptor or fingerprint run directly	illustrative feature counts
+docs/stability.md	are percentages** (@@–@@), not @@–@@ fractions	definitional
+docs/nonadditivity.md	(-@@)^{m(s_1,s_2,s_3)}	the sign in a formula
+docs/timing.md	@@. The schedule itself, last and carefully	the number of a list item
+docs/background.md	section: References	years, volumes and pages of the cited papers
+docs/exporting.md	cells on each side, @@ by default	interpret's own default for max_interaction_bins, not an ordecomp number

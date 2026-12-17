@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ordecomp"
+version = "0.16.0"
+description = "Bound the nonadditive share of the predictable signal in tabular (and QSAR) regression from held-out predictions."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Garrett Meek" }]
+keywords = ["nonadditivity", "feature interactions", "functional ANOVA", "tabular data",
+            "interpretable machine learning", "gradient boosting", "QSAR", "cheminformatics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = [
+    "numpy>=1.21",
+    "pandas>=1.3",
+    "scipy>=1.7",
+    "scikit-learn>=1.3",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+# RDKit is needed only for the SMILES featurization path; the precomputed-feature
+# path (`ordecomp <csv> --features`) runs without it. Pinned for reproducibility.
+chem = ["rdkit>=2025.09"]
+ebm = ["interpret-core>=0.4"]
+full = ["rdkit>=2025.09", "interpret-core>=0.4", "xgboost>=1.7"]
+dev = ["pytest>=7.0", "pytest-xdist>=3.5", "pytest-randomly>=3.16"]
+
+[project.scripts]
+ordecomp = "ordecomp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/garrettameek/ordecomp"
+Issues = "https://github.com/garrettameek/ordecomp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ordecomp = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# conftest.py runs the suite on a 400-iteration schedule, where many fits reach the
+# cap by design; tests that check the warning use pytest.warns, which still sees it
+filterwarnings = [
+    "ignore:boosting fit stopped at max_iter:RuntimeWarning",
+    "ignore:early stopping did not trigger:RuntimeWarning",
+]
+markers = [
+    "slow: longer end-to-end runs that take tens of seconds; skip with -m 'not slow' during development, run them before a commit",
+    "docs_examples: runs every Python block of the README and the docs (minutes); deselected by default, run with -m docs_examples",
+]
+addopts = "-m 'not docs_examples'"
