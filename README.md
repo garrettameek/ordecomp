@@ -1,12 +1,14 @@
 <p align="center">
-  <img src="docs/images/logo_transparent.png#gh-light-mode-only" alt="ordecomp" width="360">
-  <img src="docs/images/dark_logo_transparent.png#gh-dark-mode-only" alt="ordecomp" width="360">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/garrettameek/ordecomp/main/docs/images/dark_logo_transparent.png">
+    <img src="https://raw.githubusercontent.com/garrettameek/ordecomp/main/docs/images/logo_transparent.png" alt="ordecomp" width="360">
+  </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/garrettameek/ordecomp/actions/workflows/ci.yml"><img src="https://github.com/garrettameek/ordecomp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://ordecomp.readthedocs.io/en/latest/?badge=latest"><img src="https://readthedocs.org/projects/ordecomp/badge/?version=latest" alt="Docs"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="https://github.com/garrettameek/ordecomp/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10+">
 </p>
 
@@ -70,7 +72,7 @@ pip install -e ".[chem]"
 ## Quickstart
 
 Example datasets ship with the repo, so these run immediately after a clone (see
-[`examples/data/`](examples/data/) for where the data came from):
+[`examples/data/`](https://github.com/garrettameek/ordecomp/blob/main/examples/data/) for where the data came from):
 
 ```bash
 ordecomp examples/data/crop_yield.csv --features --y-col yield_t_ha --out results/
@@ -107,7 +109,7 @@ Two options add files:
 - `--detection-floor` adds `<name>_detection_floor.csv`.
 
 The summaries of the two `--features` examples above are saved in
-[`examples/expected/`](examples/expected/).
+[`examples/expected/`](https://github.com/garrettameek/ordecomp/blob/main/examples/expected/).
 
 Python:
 
