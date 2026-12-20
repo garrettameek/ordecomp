@@ -53,6 +53,9 @@ html_theme_options = {
 }
 html_favicon = "_static/favicon.ico"
 html_css_files = ["custom.css"]
+html_js_files = [
+    ("https://cloud.umami.is/script.js", {"defer": "defer", "data-website-id": "4f99047e-7bf9-4fa1-9220-b3b83a70077f"}),
+]
 # templates_path = ["_templates"]  # no _templates/ dir in this repo
 # _generated holds table fragments the pages include (written by check_numbers.py), and
 # record/ holds the manifest of the run of record with its README: neither is a page.
