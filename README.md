@@ -151,7 +151,7 @@ The default run does three things:
    groups the correlated features, keeps one from each group and repeats step 1.
 3. **A ranking of candidate interacting pairs** by H-statistic.
 
-At the converged default schedule the two `--features` examples above took 34 and 79
+At the converged default schedule the two `--features` examples above took 45 and 102
 seconds on one worker of a two-core machine. Cost depends on the data as well as on its
 size, so measure before a large run.
 

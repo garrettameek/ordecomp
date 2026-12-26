@@ -96,14 +96,14 @@ you intend to run with, `--jobs` included:
 
 ```bash
 ordecomp examples/data/example_features.csv --features --y-col pIC50 --timing-test
-#   estimated core fits:           ~35 s  (10 folds (5 folds ×2 repeats), 3.5 s per fold here)
-#   estimated de-correlated fits:  up to ~35 s  (same folds on the cluster representatives; fewer features, so no slower)
-#   estimated H-statistic ranking: ~15 s  (1 full-depth fit (1.4 s here) + 161 partial-dependence evaluations, 0.08 s each here)
-#   estimated total:               ~1.4 min  (the steps above, one after another; featurization and figures are not included)
+#   estimated core fits:           ~49 s  (10 folds (5 folds ×2 repeats), 4.9 s per fold here)
+#   estimated de-correlated fits:  up to ~49 s  (same folds on the cluster representatives; fewer features, so no slower)
+#   estimated H-statistic ranking: ~21 s  (1 full-depth fit (1.8 s here) + 161 partial-dependence evaluations, 0.12 s each here)
+#   estimated total:               ~2.0 min  (the steps above, one after another; featurization and figures are not included)
 ```
 
 That is the shipped 600-molecule example, one worker, on the two-core machine above.
-The run it describes took 1.3 minutes, of which 9 seconds went on making the same
+The run it describes took 1.7 minutes, of which 12 seconds went on making the same
 estimates before it started.
 
 What it times, and what it multiplies by:
@@ -185,7 +185,7 @@ its summary (`examples/expected/crop_yield_summary.json` and
 ```{include} _generated/estimate_accuracy.md
 ```
 
-The ratios run from 0.97 to 1.30. The de-correlated estimate is stated as an upper
+The ratios run from 0.96 to 1.51. The de-correlated estimate is stated as an upper
 bound ("up to"), since it reuses the fold time of the full feature set. The estimates
 of the opt-in steps have not been re-measured at this release:
 `benchmark/time_slow_steps.py` checks them, and the core fits, on your machine.
@@ -199,15 +199,15 @@ run had printed for it, and what it ran on. From the shipped example:
 ```json
 "timing": {
   "steps": {
-    "ladder":             {"seconds": 27.36, "estimate_seconds": 34.83, "detail": "10 folds ..."},
-    "ladder_declustered": {"seconds": 26.81, "estimate_seconds": 34.83, "detail": "10 folds ..."},
-    "interactions":       {"seconds": 15.46, "estimate_seconds": 14.92, "trees_kept": 185, "fast_seconds": 0.61, "detail": "..."}
+    "ladder":             {"seconds": 34.99, "estimate_seconds": 49.03, "detail": "10 folds ..."},
+    "ladder_declustered": {"seconds": 32.5, "estimate_seconds": 49.03, "detail": "10 folds ..."},
+    "interactions":       {"seconds": 21.52, "estimate_seconds": 20.72, "trees_kept": 185, "fast_seconds": 0.74, "detail": "..."}
   },
-  "total_seconds": 78.76,
-  "estimate_overhead_seconds": 8.52,
+  "total_seconds": 101.56,
+  "estimate_overhead_seconds": 11.8,
   "n_jobs": 1, "workers": 1, "cpus_available": 2,
   "schedule": {"learning_rate": 0.02, "n_iter_no_change": 2000, "...": "..."},
-  "machine": "x86_64", "platform": "...", "sklearn": "1.9.0", "ordecomp": "0.16.0"
+  "machine": "x86_64", "platform": "...", "sklearn": "1.9.0", "ordecomp": "0.17.0"
 }
 ```
 

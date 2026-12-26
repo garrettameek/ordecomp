@@ -131,7 +131,7 @@ the true share. Each number licenses a different statement:
     response is additive.
 * - `N_up_pct`
   - How much nonadditive signal the data cannot rule out. The upper end of the example
-    is 33.6%. A noise ceiling you can defend lowers it
+    is 36.1%. A noise ceiling you can defend lowers it
     ([Method](method.md#the-noise-ceiling)).
 * - `N_lo_mean_pct`
   - The lower bound without its confidence margin. It is the more powerful reading, but

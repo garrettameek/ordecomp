@@ -51,8 +51,8 @@ saved as `examples/expected/crop_yield_summary.json` and
 
 | dataset | planted pair | R²_full | bracket `[N_lo, N_up]` | fold-mean `N_lo_mean` | `N_1` | top H-statistic pair |
 |---------|--------------|---------|-----------------------------|------------------|-------|----------------------|
-| `crop_yield` | `rainfall_mm × fertilizer_kg_ha` (fertilizer only helps with enough water) | 0.83 | [9.9%, 33.6%] | 13.0% | 20.9% | `rainfall_mm × fertilizer_kg_ha` |
-| `example_features` | `MolLogP × MolMR` | 0.79 | [1.2%, 28.8%] | 3.7% | 17.5% | `MolLogP × MolMR` |
+| `crop_yield` | `rainfall_mm × fertilizer_kg_ha` (fertilizer only helps with enough water) | 0.83 | [9.9%, 36.1%] | 13.0% | 20.9% | `rainfall_mm × fertilizer_kg_ha` |
+| `example_features` | `MolLogP × MolMR` | 0.79 | [1.2%, 35.0%] | 3.7% | 17.5% | `MolLogP × MolMR` |
 
 On both, the lower bound is significant (`N_lo > 0`), so nonadditivity is detected,
 and the H-statistic ranks the planted pair first. `example_series` holds the molecules
@@ -66,7 +66,7 @@ held-out rows, less a confidence margin. The upper end, at the default ceiling o
 charges every unexplained share of the variance to possible nonadditive signal.
 
 **`example_features` and `example_series`.** As constructed, the product is about 70% of
-the signal's variance, yet the run puts the nonadditive share at no more than 28.8%.
+the signal's variance, yet the run puts the nonadditive share at no more than 35.0%.
 Both statements hold. The other twelve descriptors mix the same lipophilicity and size
 information (the largest variance-inflation factor in the run's collinearity block is
 2,540), and a sum of one-descriptor functions over such mixtures represents most of the
