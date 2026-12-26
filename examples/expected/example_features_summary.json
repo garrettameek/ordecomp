@@ -217,25 +217,25 @@
   "timing": {
     "steps": {
       "ladder": {
-        "seconds": 50.67,
-        "estimate_seconds": 63.5,
-        "detail": "10 folds (5 folds \u00d72 repeats), 6.4 s per fold here"
+        "seconds": 64.14,
+        "estimate_seconds": 81.82,
+        "detail": "10 folds (5 folds \u00d72 repeats), 8.2 s per fold here"
       },
       "ladder_declustered": {
-        "seconds": 46.83,
-        "estimate_seconds": 63.5,
-        "detail": "10 folds (5 folds \u00d72 repeats), 6.4 s per fold here"
+        "seconds": 61.33,
+        "estimate_seconds": 81.82,
+        "detail": "10 folds (5 folds \u00d72 repeats), 8.2 s per fold here"
       },
       "interactions": {
-        "seconds": 62.65,
+        "seconds": 10.56,
         "trees_kept": 185,
-        "fast_seconds": 1.18,
-        "estimate_seconds": 62.65,
-        "detail": "1 full-depth fit (2.2 s here) + 161 partial-dependence evaluations, 0.38 s each here"
+        "fast_seconds": 1.43,
+        "estimate_seconds": 10.55,
+        "detail": "1 full-depth fit (2.7 s here) + 161 partial-dependence evaluations, 0.05 s each here"
       }
     },
-    "total_seconds": 177.01,
-    "estimate_overhead_seconds": 15.67,
+    "total_seconds": 156.62,
+    "estimate_overhead_seconds": 19.16,
     "n_jobs": 1,
     "workers": 1,
     "cpus_available": 28,
