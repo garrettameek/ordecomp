@@ -10,8 +10,21 @@ Notation. The names are those of docs/method.md, spelled in plain text.
 ``q_tilde`` is the leak fit, one more additive fit to ``q``.
 
 The projection. f_tilde is fitted to reproduce f_hat's predictions, not y. The fit uses
-the features X only, on every row (test fold included), and never sees y. Those
-predictions are a noise-free target. It is built in additive passes:
+the features X only and never sees y. Those predictions are a noise-free target.
+
+Each fold fits it twice, on different rows, because the two ends of the bracket need
+different things from it:
+
+  - For the lower bound it is fitted on every row, test fold included. The gain of f_hat
+    over f_tilde is read on the test rows, and f_tilde has to capture the additive part of
+    f_hat there. A fit that follows f_hat more closely on those rows can only make the
+    gain smaller.
+  - For the upper bound it is fitted on the rows outside the test fold only. The upper
+    bound argument needs an additive function chosen without the rows it is scored on. A
+    fit that has seen the test rows' features scores higher on them than it would on new
+    rows, which would put N_up too low.
+
+Either way it is built in additive passes:
 
   1. A spline GAM on quantile-mapped features, fitted to f_hat's predictions.
   2. Single-feature depth-3 boosted trees, fitted to what pass 1 missed.
@@ -72,19 +85,25 @@ class FoldProjectionScores(TypedDict):
     :func:`fold_projection_scores`.
 
     The keys:
-        - ``r2_proj``: the projection's R2 on the fold's test rows
+        - ``r2_proj``: the R2, on the fold's test rows, of the projection fitted on every
+          row. The lower bound reads it.
         - ``gain``: the held-out gain of f_hat over f_tilde, MSE(f_tilde) - MSE(f_hat), as
           a share of Var(y_test)
         - ``leak``: the R2 of the leak fit on ``q``, on the rows the projection is fitted to
         - ``residual_share``: the projection's ``residual_share``, as returned by
           :func:`additive_projection`
         - ``leak_share``: Var(q_tilde) / Var(y_test), from which the slack is built once
-          the noise ceiling is known"""
+          the noise ceiling is known
+        - ``r2_proj_train_rows``: the R2, on the fold's test rows, of a second projection
+          fitted on the rows outside the test fold. The upper bound reads it.
+        - ``leak_train_rows``: that second projection's own ``leak``"""
     r2_proj: float
     gain: float
     leak: float
     residual_share: float
     leak_share: float
+    r2_proj_train_rows: float
+    leak_train_rows: float
 
 
 class FoldOrderProjectionScores(FoldProjectionScores):
@@ -205,9 +224,18 @@ def fold_projection_scores(model, X: pd.DataFrame, y: np.ndarray, test_rows: np.
           :func:`additive_projection`
         - ``leak_share``: Var(q_tilde) / Var(y_test), the estimated additive content of the
           residual as a share of Var(y). The slack is built from it once the noise ceiling
-          is known."""
+          is known.
+        - ``r2_proj_train_rows`` and ``leak_train_rows``: the R2 on the test part, and the
+          leak, of a second projection fitted on the rows outside ``test_rows``
+
+    The first five come from the projection fitted on every row of ``X``, and the lower
+    bound reads them. The upper bound reads ``r2_proj_train_rows``, because its argument
+    needs an additive function chosen without the rows it is scored on (module docstring)."""
     projection, leak, residual_share, leak_variance = additive_projection(
         model.predict, X, seed, schedule)
+    train_rows = np.setdiff1d(np.arange(len(X)), test_rows)
+    projection_train_rows, leak_train_rows, _, _ = additive_projection(
+        model.predict, X.iloc[train_rows], seed, schedule)
     y_test = y[test_rows]
     projection_test, model_test = projection(X.iloc[test_rows]), model.predict(X.iloc[test_rows])
     test_variance = float(np.var(y_test))
@@ -227,6 +255,8 @@ def fold_projection_scores(model, X: pd.DataFrame, y: np.ndarray, test_rows: np.
         leak=leak,
         residual_share=residual_share,
         leak_share=leak_share,
+        r2_proj_train_rows=float(r2_score(y_test, projection_train_rows(X.iloc[test_rows]))),
+        leak_train_rows=float(leak_train_rows),
     )
 
 
@@ -454,23 +484,33 @@ def fold_projection_scores_log_loss(model, X: pd.DataFrame, y: np.ndarray, test_
         - ``leak`` and ``residual_share``: as in :func:`additive_logit_projection`
         - ``leak_share``: ``Var(q_tilde) / Var(y_test)`` with
           ``Var(y_test) = ybar (1 - ybar)``, which the regression-form slack then uses
+        - ``r2_proj_train_rows`` and ``leak_train_rows``: the held-out deviance explained,
+          and the leak, of a second projection fitted on the rows outside ``test_rows``,
+          which the upper bound reads
 
     Whether that slack is the right one under log-loss is open (see the block comment
     above)."""
     projection_logit, leak, residual_share, leak_variance = additive_logit_projection(
         model.decision_function, X, seed, schedule)
+    train_rows = np.setdiff1d(np.arange(len(X)), test_rows)
+    projection_logit_train_rows, leak_train_rows, _, _ = additive_logit_projection(
+        model.decision_function, X.iloc[train_rows], seed, schedule)
     y_test = np.asarray(y[test_rows], dtype=float)
     projection_test = _sigmoid(projection_logit(X.iloc[test_rows]))
+    projection_train_rows_test = _sigmoid(projection_logit_train_rows(X.iloc[test_rows]))
     model_test = model.predict_proba(X.iloc[test_rows])[:, 1]
     test_base_rate = float(np.mean(y_test))
     if test_base_rate <= 0.0 or test_base_rate >= 1.0:
         nan = float("nan")
-        return dict(r2_proj=nan, gain=nan, leak=leak, residual_share=residual_share, leak_share=nan)
+        return dict(r2_proj=nan, gain=nan, leak=leak, residual_share=residual_share, leak_share=nan,
+                    r2_proj_train_rows=nan, leak_train_rows=float(leak_train_rows))
     null_loss = mean_log_loss(y_test, np.full_like(y_test, test_base_rate))
     gain = (mean_log_loss(y_test, projection_test) - mean_log_loss(y_test, model_test)) / null_loss
     leak_share = leak_variance / (test_base_rate * (1.0 - test_base_rate))
     return dict(r2_proj=deviance_explained(y_test, projection_test), gain=float(gain), leak=leak,
-                residual_share=residual_share, leak_share=float(leak_share))
+                residual_share=residual_share, leak_share=float(leak_share),
+                r2_proj_train_rows=deviance_explained(y_test, projection_train_rows_test),
+                leak_train_rows=float(leak_train_rows))
 
 
 # --------------------------------------------------------------------------- #
@@ -549,8 +589,11 @@ class _CrossFitTrees:
     Each row's value therefore comes from a model that never saw it. When any requested
     row is outside the fitted index, every row gets the average of the fold models.
 
-    The single-feature depth-3 pass of the k = 1 path has too little capacity for this to
-    matter there."""
+    The k = 1 path does not cross-fit. Its lower bound reads the gain against a projection
+    fitted on every row, where a closer fit only lowers the gain, and its upper bound reads
+    a second projection fitted without the test rows (module docstring). The order-k
+    spline passes and leak fits here are still fitted on every row, so an upper bound
+    read from ``r2_proj`` of this path is too low by an amount that has not been measured."""
 
     def __init__(self, make_model: Callable, n_splits: int, seed: int):
         self.make_model, self.n_splits, self.seed = make_model, n_splits, seed

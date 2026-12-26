@@ -14,7 +14,8 @@ Two gradient-boosted arms are fit under one cross-validation:
 - the full model (depth 8)
 
 With ``bracket=True`` the full model on every fold is also projected onto the
-additive functions (see :mod:`ordecomp.projection`). From those three fits per fold:
+additive functions (see :mod:`ordecomp.projection`): once on every row, for the lower
+bound, and once on the rows outside the test fold, for the upper bound. From those fits:
 
     N_lo_mean = (held-out gain of the full model over its projection - slack) / R2_ceiling
     N_up  = 1 - A_lo / R2_ceiling
@@ -23,7 +24,8 @@ The terms:
 
 - R2_ceiling is a noise ceiling at or above the explainable fraction (the
   ``noise_ceiling`` argument, 1 by default).
-- A_lo is the best additive held-out R2 in hand.
+- A_lo is the best additive held-out R2 in hand: the depth-1 arm or the projection
+  fitted without the test rows, whichever scores higher.
 - ``N_up`` and ``A_lo`` carry a one-sided confidence margin (``BRACKET_CONFIDENCE``),
   and ``N_lo`` is the lower bound at the same level.
 
@@ -121,6 +123,12 @@ class BracketResult:
     leak_share_folds: List[float] = field(default_factory=list)
     r2_projection: Optional[float] = None
     r2_projection_folds: List[float] = field(default_factory=list)
+    # The held-out R2 of the second projection, fitted on the rows outside each test fold
+    # (fold mean and per-fold values), and its worst leak over folds. A_lo and N_up read
+    # these. The gain, the slack and N_lo read the projection fitted on every row, above.
+    r2_projection_train_rows: Optional[float] = None
+    r2_projection_train_rows_folds: List[float] = field(default_factory=list)
+    projection_leak_train_rows: Optional[float] = None
     projection_leak: Optional[float] = None
     residual_share: Optional[float] = None
     noise_ceiling: float = 1.0
@@ -134,11 +142,12 @@ class BracketResult:
     @property
     def A_lo_mean(self) -> Optional[float]:
         """Fold-mean held-out R2 of the best additive model in hand: the depth-1 arm or
-        the full model's additive projection, whichever scores higher.
+        the full model's additive projection fitted without the test rows, whichever
+        scores higher.
         ``None`` without ``bracket=True``."""
-        if self.r2_projection is None:
+        if self.r2_projection_train_rows is None:
             return None
-        return float(max(self.depth1_scores.r2_mean, self.r2_projection))
+        return float(max(self.depth1_scores.r2_mean, self.r2_projection_train_rows))
 
     @property
     def A_lo(self) -> Optional[float]:
@@ -242,10 +251,10 @@ class BracketResult:
             - At ``level=0.5`` the margin is zero and this equals ``A_lo_mean``.
             - ``None`` without ``bracket=True``.
             - NaN when the folds cannot give a standard error."""
-        if self.r2_projection is None:
+        if self.r2_projection_train_rows is None:
             return None
         confidence_level = BRACKET_CONFIDENCE if level is None else level
-        additive_arms = (self.depth1_scores.r2_folds, self.r2_projection_folds)
+        additive_arms = (self.depth1_scores.r2_folds, self.r2_projection_train_rows_folds)
         arm_bounds = [
             cv_mean_lcb(arm_folds, self.test_train_ratio, confidence_level)[0]
             for arm_folds in additive_arms
@@ -463,6 +472,7 @@ def _bracket_fields(fold_curves, R2_full, noise_ceiling) -> Dict:
         return {}
     gains = [fold_bracket["gain"] for fold_bracket in fold_brackets]
     projection_r2 = [fold_bracket["r2_proj"] for fold_bracket in fold_brackets]
+    projection_r2_train_rows = [fold_bracket["r2_proj_train_rows"] for fold_bracket in fold_brackets]
     leak = max(fold_bracket["leak"] for fold_bracket in fold_brackets)
     if leak > LEAK_WARNING_THRESHOLD:
         warnings.warn(f"additive projection incomplete on some fold (leak R2 {leak:.3f} > "
@@ -487,6 +497,10 @@ def _bracket_fields(fold_curves, R2_full, noise_ceiling) -> Dict:
         ],
         r2_projection=float(np.mean(projection_r2)),
         r2_projection_folds=[float(value) for value in projection_r2],
+        r2_projection_train_rows=float(np.mean(projection_r2_train_rows)),
+        r2_projection_train_rows_folds=[float(value) for value in projection_r2_train_rows],
+        projection_leak_train_rows=float(
+            max(fold_bracket["leak_train_rows"] for fold_bracket in fold_brackets)),
         projection_leak=float(leak),
         residual_share=float(
             np.mean([fold_bracket["residual_share"] for fold_bracket in fold_brackets])
@@ -552,9 +566,10 @@ def nonadditivity_bracket(
 ) -> BracketResult:
     """The held-out bracket on the nonadditive fraction.
 
-    Three fits per fold under ``n_splits`` x ``n_repeats`` cross-validation: the
+    Three models per fold under ``n_splits`` x ``n_repeats`` cross-validation: the
     depth-1 arm (additive by construction), the full model (depth ``full_depth``),
-    and the full model's additive projection. Equal, number for number, to
+    and the full model's additive projection, fitted once on every row for the lower
+    bound and once without the test rows for the upper bound. Equal, number for number, to
     ``depth_ladder(X, y, max_ladder_depth=1, bracket=True, ...).bracket``. Read the result as:
 
     - ``N_lo`` and ``N_up``: the reported bracket, ``[N_lo, N_up]``,

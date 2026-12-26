@@ -124,6 +124,8 @@ def _bracket_row(result: BracketResult) -> Dict[str, float]:
         A_lo_mean=additive_r2_mean if additive_r2_mean is not None else np.nan,
         bracket_level=_bracket_level() if result.r2_projection is not None else np.nan,
         r2_projection=result.r2_projection if result.r2_projection is not None else np.nan,
+        r2_projection_train_rows=(result.r2_projection_train_rows
+                                  if result.r2_projection_train_rows is not None else np.nan),
         projection_leak=result.projection_leak if result.projection_leak is not None else np.nan,
         bracket_gain=result.bracket_gain if result.bracket_gain is not None else np.nan,
         bracket_slack=result.bracket_slack if result.bracket_slack is not None else np.nan,

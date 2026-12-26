@@ -8,8 +8,8 @@ sys.path.insert(0, os.path.abspath("../src"))
 project = "ordecomp"
 author = "Garrett A. Meek"
 copyright = "2026, Garrett A. Meek"
-release = "0.16.0"
-version = "0.16.0"
+release = "0.17.0"
+version = "0.17.0"
 
 extensions = [
     "myst_parser",

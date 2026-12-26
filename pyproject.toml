@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ordecomp"
-version = "0.16.0"
+version = "0.17.0"
 description = "Bound the nonadditive share of the predictable signal in tabular (and QSAR) regression from held-out predictions."
 readme = "README.md"
 requires-python = ">=3.10"

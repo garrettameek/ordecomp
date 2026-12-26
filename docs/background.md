@@ -66,7 +66,8 @@ The additive projection $\tilde{f}$ is a distillation of the full model $\hat{f}
 additive functions. It is fitted to the full model's predictions on every row and never
 reads the response. The lower end of the bracket is the full model's held-out gain over
 it, less a slack for the additive content the projection missed
-([Method](method.md#lower-bound)).
+([Method](method.md#lower-bound)). The upper end reads a second projection, fitted
+without the test rows ([Method](method.md#upper-bound)).
 
 ## The corrected confidence margin
 

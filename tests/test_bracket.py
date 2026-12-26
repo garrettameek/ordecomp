@@ -3,12 +3,15 @@ inert, bounds a planted nonadditive fraction, with the projection leak kept smal
 estimate. The reported bracket is [N_lo, N_up], with the fold-mean N_lo_mean beside it.
 N_lo, N_up and A_lo carry the one-sided margin (the names of docs/method.md); the
 fold-mean versions are N_lo_mean, N_up_mean and A_lo_mean."""
+import dataclasses
+
 import numpy as np
 import pandas as pd
 import pytest
 
 from ordecomp.bracket import nonadditivity_bracket
 from ordecomp.ladder import depth_ladder
+from ordecomp.projection import cv_mean_lcb
 from ordecomp.result import result_summary
 
 
@@ -68,7 +71,9 @@ def test_bracket_brackets_a_planted_share():
         100 * result.bracket.N_up
     )
     assert row["N_lo_mean"] == pytest.approx(100 * result.bracket.N_lo_mean)
-    assert row["A_lo_mean"] == pytest.approx(max(result.D["D1"], result.bracket.r2_projection))
+    assert row["A_lo_mean"] == pytest.approx(
+        max(result.D["D1"], result.bracket.r2_projection_train_rows))
+    assert row["r2_projection_train_rows"] == pytest.approx(result.bracket.r2_projection_train_rows)
     assert row["A_lo"] == pytest.approx(result.bracket.A_lo_lcb())
 
 
@@ -180,7 +185,7 @@ def test_n_up_is_the_margined_bound_and_n_up_mean_the_fold_mean_one():
     assert np.mean(result.scores_by_depth[1].r2_folds) == pytest.approx(result.D["D1"])
     # N_up_mean is the bound without a margin; the margin only ever raises the bound
     assert result.bracket.N_up_mean == pytest.approx(
-        min(1.0, 1.0 - max(result.D["D1"], result.bracket.r2_projection))
+        min(1.0, 1.0 - max(result.D["D1"], result.bracket.r2_projection_train_rows))
     )
     assert result.bracket.A_lo == result.bracket.A_lo_lcb() and result.bracket.A_lo <= result.bracket.A_lo_mean
     assert result.bracket.N_up == result.bracket.N_up_conf()
@@ -306,3 +311,44 @@ def test_plot_bracket_draws_the_margined_bar_and_the_fold_mean_tick():
     labels = ax.get_legend_handles_labels()[1]
     assert "bracket [N_lo, N_up]" in labels and "N_lo_mean (fold mean)" in labels
     plt.close(fig)
+
+
+def test_each_fold_fits_the_projection_on_every_row_and_again_without_the_test_rows(monkeypatch):
+    """The lower bound reads a projection fitted on every row. The upper bound reads a
+    second one, fitted on the rows outside the test fold, so the additive function it
+    scores was chosen without the rows it is scored on."""
+    from ordecomp import projection
+
+    X, y, _ = _planted(n=600)
+    rows_fitted = []
+    fit_projection = projection.additive_projection
+
+    def recording_projection(predict, X_fit, seed, schedule):
+        rows_fitted.append(len(X_fit))
+        return fit_projection(predict, X_fit, seed, schedule)
+
+    monkeypatch.setattr(projection, "additive_projection", recording_projection)
+    result = nonadditivity_bracket(X, y, n_splits=3, n_repeats=1, full_depth=4)
+    assert sorted(rows_fitted) == [400, 400, 400, 600, 600, 600]
+    assert len(result.r2_projection_train_rows_folds) == len(result.r2_projection_folds) == 3
+    assert result.r2_projection_train_rows == pytest.approx(
+        np.mean(result.r2_projection_train_rows_folds))
+    assert result.projection_leak_train_rows >= 0.0
+
+
+def test_the_upper_bound_uses_the_training_row_projection_and_the_lower_bound_does_not():
+    X, y, _ = _planted(n=600)
+    result = nonadditivity_bracket(X, y, n_splits=3, n_repeats=2, full_depth=4)
+    depth1_bound = cv_mean_lcb(result.depth1_scores.r2_folds, result.test_train_ratio, 0.95)[0]
+    train_rows_bound = cv_mean_lcb(result.r2_projection_train_rows_folds, result.test_train_ratio, 0.95)[0]
+    assert result.A_lo == pytest.approx(max(depth1_bound, train_rows_bound))
+    assert result.A_lo_mean == pytest.approx(
+        max(result.depth1_scores.r2_mean, result.r2_projection_train_rows))
+    # the gain is the full model's held-out R2 over that of the projection fitted on every row
+    assert result.bracket_gain == pytest.approx(result.R2_full - result.r2_projection)
+    # replacing the training-row scores moves the upper bound and leaves the lower bound alone
+    lowered = dataclasses.replace(
+        result, r2_projection_train_rows_folds=[score - 0.2 for score in result.r2_projection_train_rows_folds],
+        r2_projection_train_rows=result.r2_projection_train_rows - 0.2)
+    assert lowered.N_lo == result.N_lo and lowered.N_lo_mean == result.N_lo_mean
+    assert lowered.N_up >= result.N_up and lowered.A_lo <= result.A_lo

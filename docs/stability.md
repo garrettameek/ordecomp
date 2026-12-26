@@ -96,8 +96,10 @@ calls these directly. They are therefore public and checked by
 
 `fold_projection_scores(model, X, y, test_rows, seed, schedule) -> dict`
 : One fold's held-out numbers for the test rows `test_rows`, keys `r2_proj`, `gain`, `leak`,
-  `residual_share`, `leak_share`. Here `leak_share` is `leak_variance` as a share of the
-  test rows' $\operatorname{Var}(y)$.
+  `residual_share`, `leak_share`, `r2_proj_train_rows`, `leak_train_rows`. Here `leak_share`
+  is `leak_variance` as a share of the test rows' $\operatorname{Var}(y)$. The first five
+  come from the projection fitted on every row of `X`. The last two come from a second
+  projection fitted on the rows outside `test_rows`, which the upper bound reads.
 
 `fold_order_projection_scores(model, X, y, test_rows, seed, schedule, order=2) -> dict`
 : The order-k analog. Same keys plus `leak_oof` and `leak_share_oof`.
@@ -218,6 +220,25 @@ has not been shown to be a bound.
   `N_lo` from it as one.
 - Not wired: the command line, `analyze`, the ladder's nulls, the interaction tools and
   the EBM cross-check are regression-only.
+
+## Behavior changed after 0.16.0
+
+- **The upper bound.** `N_up`, `N_up_mean`, `A_lo` and `A_lo_mean` now read an additive
+  projection fitted on the rows outside each test fold. Through 0.16.0 they read the
+  projection fitted on every row, test fold included. That projection had seen the
+  features of the rows it was scored on, which raised its held-out $R^2$ and put the
+  upper bound too low. The upper bound is therefore higher than before on most datasets.
+- **Unchanged.** `N_lo`, `N_lo_mean`, the gain, the slack, the leak, `r2_projection`,
+  `N_1` and every model score are the same numbers as in 0.16.0. The lower bound still
+  reads the projection fitted on every row ([Method](method.md#lower-bound)).
+- **New fields.** `BracketResult` has `r2_projection_train_rows`,
+  `r2_projection_train_rows_folds` and `projection_leak_train_rows`. `result_summary` rows
+  have `r2_projection_train_rows`. `fold_projection_scores` and
+  `fold_projection_scores_log_loss` return two more keys, `r2_proj_train_rows` and
+  `leak_train_rows`.
+- **Cost.** Every fold fits the projection twice.
+- **The experimental 0/1 response** changes the same way. The order-k projections do not:
+  their spline passes are still fitted on every row.
 
 ## Behavior changed after 0.15.0
 

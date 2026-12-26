@@ -138,9 +138,11 @@ of the response variance. The default ceiling is 1, which is always valid.
 
 No additive function predicts more than $\operatorname{Var}(f_{\parallel})$, so the
 expected held-out $R^2$ of any fitted additive model is at most
-$R^2_{\max}(1 - N^*)$. Two additive fits are in hand: the depth-1 arm and the full
-model's additive projection (below). For each, `ordecomp` takes a one-sided nominal
-lower confidence bound on its expected held-out $R^2$. With $J$ fold scores of mean
+$R^2_{\max}(1 - N^*)$. The argument needs the additive model to be chosen without the
+rows it is scored on. Two such fits are in hand: the depth-1 arm, and the full model's
+additive projection fitted on the rows outside the test fold (below). For each,
+`ordecomp` takes a one-sided nominal lower confidence bound on its expected held-out
+$R^2$. With $J$ fold scores of mean
 $\bar{s}$ and sample variance $s^2$, and $n_{\text{test}}/n_{\text{train}}$ the ratio of
 held-out to training rows in a fold, the bound is
 
@@ -162,6 +164,15 @@ additive learner can only lower $N_{\text{up}}$. Without the margin the bound ho
 on average: a fold mean can exceed its expectation on a given dataset. That fold-mean
 version is `N_up_mean`. `N_up_conf(level)` gives the bound at another level, and at
 level 0.5 it equals `N_up_mean`.
+
+The projection is fitted twice in every fold. The one behind $N_{\text{up}}$ sees only
+the rows outside the test fold, and its held-out $R^2$ is `r2_projection_train_rows`. The
+one behind $N_{\text{lo}}$ is fitted on every row ([Lower bound](#lower-bound)). A
+projection that has seen the test rows' features follows the full model more closely on
+those rows than it would on new rows, so its score there is not that of an additive
+function chosen in advance, and it would put $N_{\text{up}}$ too low. Through 0.16.0 one
+projection, fitted on every row, served both ends
+([Behavior changed after 0.16.0](stability.md#behavior-changed-after-0160)).
 
 ### Lower bound
 
@@ -198,8 +209,15 @@ The projection folds up to three further spline passes into itself while the lea
 exceeds $10^{-3}$, and a fold whose leak exceeds `LEAK_WARNING_THRESHOLD` (0.01) raises a warning,
 since the slack on that fold is large.
 
-The passes are fitted by `ordecomp.additive_projection`. In outline, with `X` every row
-of the dataset and the constants of `ordecomp.projection` under their own names:
+For the lower bound the projection is fitted on every row, test fold included. The gain
+is read on the test rows, so the projection has to capture the additive part of the full
+model there, and a fit that follows the full model more closely on those rows can only
+make the gain smaller.
+
+The passes are fitted by `ordecomp.additive_projection`. In outline, with `X` the rows
+the projection is fitted on (every row of the dataset for the lower bound, the rows
+outside the test fold for the upper bound) and the constants of `ordecomp.projection`
+under their own names:
 
 ```text
 target = full_model.predict(X)             # the full model's own predictions

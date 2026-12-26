@@ -103,8 +103,9 @@ def _fit_on_fold(X, y, train_rows, test_rows, key, full_depth, seed,
         val_best=_validation_best(model),
     )
     if bracket and key == full_depth:
-        # the full model against its own additive projection (see projection.py); the
-        # projection reads X only, so the whole matrix may be used, test rows included
+        # the full model against its own additive projection (see projection.py). The
+        # whole matrix goes in: the projection for the lower bound is fitted on every row,
+        # and the one for the upper bound on the rows outside test_rows
 
         class _Scaled:                      # undo the y standardization for the projection
             def predict(self_, Z):
